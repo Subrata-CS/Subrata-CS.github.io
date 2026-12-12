@@ -1,0 +1,46 @@
+/* Owner edit mode only (#admin). Visitors never load this file. */
+.ed-panel{position:fixed;right:16px;bottom:52px;z-index:1050;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 120px);overflow:auto;padding:14px 16px;border-radius:12px;background:var(--global-bg-color,#fff);color:var(--global-text-color,#222);border:1px solid rgba(0,0,0,.12);box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.45}
+.ed-panel.ed-collapsed{width:auto;padding:8px 10px}
+.ed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ed-collapsed .ed-head{margin:0}
+.ed-title{font-weight:700;font-size:15px}
+.ed-min{width:36px;height:36px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer}
+.ed-help,.ed-status{margin:0 0 10px;font-size:13px;opacity:.85}
+.ed-status{margin:10px 0 0;opacity:1;font-weight:700}
+.ed-input{width:100%;font-size:16px;min-height:40px;padding:7px 10px;border:1px solid rgba(0,0,0,.25);border-radius:8px;background:var(--global-bg-color,#fff);color:inherit}
+.ed-panel .ed-input{margin-bottom:10px}
+.ed-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ed-btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:transparent;color:inherit;font-size:14px;cursor:pointer}
+.ed-btn.ed-primary{background:#2f6f4f;border-color:#2f6f4f;color:#fff;font-weight:700}
+.ed-btn.ed-danger-btn{border-color:#b3261e;color:#b3261e}
+.ed-btn:disabled,.ed-mini:disabled,.ed-link:disabled{opacity:.45;cursor:not-allowed}
+.ed-link{margin-top:10px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;font-size:12px;opacity:.75;cursor:pointer}
+.ed-bar{position:absolute;z-index:1040;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ed-mini{min-height:30px;padding:0 10px;border-radius:6px;border:0;background:rgba(20,20,20,.82);color:#fff;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.ed-mini.ed-danger{background:rgba(170,40,40,.9)}
+.ed-tag{padding:2px 6px;border-radius:4px;background:#f2c94c;color:#222;font-size:11px;font-weight:700}
+.ed-mini:focus-visible,.ed-btn:focus-visible,.ed-input:focus-visible,.ed-min:focus-visible{outline:2px solid #4285F4;outline-offset:2px}
+html.ed-noscroll{overflow:hidden}
+.ed-sheet{display:none;position:fixed;inset:0;z-index:1060;background:rgba(0,0,0,.35)}
+.ed-sheet.ed-open{display:flex;justify-content:center;align-items:stretch}
+.ed-sheet-top{position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(760px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--global-bg-color,#fff);border-bottom:1px solid rgba(0,0,0,.12);z-index:2}
+.ed-sheet-title{margin:0;font-size:18px;font-weight:700;border:0!important;text-transform:none}
+.ed-sheet-body{width:min(760px,100%);margin-top:64px;overflow:auto;padding:16px;background:var(--global-bg-color,#fff);color:var(--global-text-color,#222);font-size:14px}
+.ed-card{border:1px solid rgba(0,0,0,.14);border-radius:12px;padding:14px;margin:0 0 14px}
+.ed-card-title{margin:0 0 10px;font-size:15px;font-weight:700}
+.ed-pub-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.ed-pub-head .ed-card-title{margin:0}
+.ed-field{display:block;margin:0 0 10px}
+.ed-label{display:block;font-size:12px;font-weight:700;margin-bottom:3px;opacity:.85}
+.ed-hint{display:block;font-size:12px;opacity:.7;margin-top:3px}
+.ed-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ed-pub-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:start}
+.ed-thumb{display:block;width:160px;height:110px;object-fit:contain;border-radius:6px;background:rgba(127,127,127,.12)}
+.ed-pics{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ed-acts{justify-content:flex-end}
+@media(max-width:600px){.ed-pub-row{grid-template-columns:1fr}.ed-thumb{width:100%;max-width:240px;height:150px}.ed-sheet-body{margin-top:60px;padding:12px}}
+html[data-theme="dark"] .ed-panel,html[data-theme="dark"] .ed-card,html[data-theme="dark"] .ed-sheet-top{border-color:rgba(255,255,255,.15)}
+html[data-theme="dark"] .ed-input,html[data-theme="dark"] .ed-btn,html[data-theme="dark"] .ed-min{border-color:rgba(255,255,255,.3)}
+html[data-theme="dark"] .ed-btn.ed-danger-btn{border-color:#f2b8b5;color:#f2b8b5}
+.ed-check{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;cursor:pointer}
+.ed-check input{width:20px;height:20px}

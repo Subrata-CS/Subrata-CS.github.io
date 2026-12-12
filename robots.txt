@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://subrata-cs.github.io/sitemap.xml

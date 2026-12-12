@@ -1,0 +1,226 @@
+/* Small refinements on top of the original theme, for every screen size */
+
+/* Keep the name on one line on small phones (320-575px); desktop size unchanged */
+@media (max-width: 575.98px) {
+  #about .post-title { font-size: clamp(1.9rem, 10.5vw, 2.8125rem); white-space: nowrap; }
+}
+
+/* Logos and thumbnails keep their shape instead of being squashed */
+#publications td img,
+#education .education-entry img { object-fit: contain; }
+
+/* Stop iOS from enlarging text in landscape */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Official brand colours for the profile icons */
+#about .contact-icons a.ic-scholar  i::before { color: #4285F4; }
+#about .contact-icons a.ic-orcid    i::before { color: #A6CE39; }
+#about .contact-icons a.ic-linkedin i::before { color: #0A66C2; }
+#about .contact-icons a.ic-github   i::before { color: #181717; }
+html[data-theme="dark"] #about .contact-icons a.ic-github i::before { color: #f0f6fc; }
+#about .contact-icons a:hover i::before { opacity: .8; }
+#about .contact-icons a.ic-mail i::before { color: var(--global-text-color); }
+#about .contact-icons a.todo { cursor: default; }
+#about .contact-icons a.ic-cv i::before { color: var(--global-text-color); }
+
+/* HD: show pictures in their true colours and keep text crisp */
+#about .profile img:not(.rounded-circle),
+#publications img, #projects img, #misc img, #education img { filter: none !important; }
+#about .profile img { image-rendering: auto; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+
+/* Profile photo fills its box completely (no frame ring around it) */
+#about .profile figure { border: 0 !important; background: none !important; box-shadow: none !important; border-radius: 24px; overflow: hidden; }
+#about .profile img:not(.rounded-circle) { border: 0 !important; border-radius: 24px !important; }
+@media (max-width: 575.98px) {
+  #about .profile figure, #about .profile img:not(.rounded-circle) { border-radius: 20px !important; }
+}
+
+/* Education pictures (campus photos) */
+#education img { object-fit: cover !important; border-radius: 8px; }
+
+/* Footer text in the middle */
+footer.fixed-bottom .container { text-align: center; }
+
+/* Up / down scroll buttons */
+.scroll-btns { position: fixed; right: 16px; bottom: 52px; z-index: 1030; display: flex; flex-direction: column; gap: 8px; }
+.scroll-btn { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--accent-soft); background: var(--global-bg-color); color: var(--accent); font-size: 16px; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: opacity .2s ease, transform .2s ease; }
+.scroll-btn:hover { transform: translateY(-2px); }
+.scroll-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scroll-btn[hidden] { display: none; }
+html.ed-admin .scroll-btns { right: auto; left: 16px; }
+@media (prefers-reduced-motion: reduce) { .scroll-btn { transition: none; } }
+
+/* Experience entry with logo (same layout as education) */
+#publications .exp-entry { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 1rem; align-items: start; }
+#publications .exp-entry + .exp-entry { margin-top: 1.25rem; }
+#publications .exp-entry h3 { margin: 0 0 .25rem; font-size: .92rem; font-weight: 700; line-height: 1.5; }
+#publications .exp-entry p { margin: 0; font-size: .87rem; line-height: 1.5; }
+#publications .exp-entry img.logo-img { display: block; width: 80px !important; height: 80px !important; max-width: 100%;
+  object-fit: contain !important; background: #fff; border-radius: 8px !important; padding: 6px; box-sizing: border-box; }
+#education .education-entry > a, #publications .exp-entry > a { display: block; line-height: 0; }
+@media (max-width: 575.98px) {
+  #publications .exp-entry { grid-template-columns: 64px minmax(0, 1fr); gap: .75rem; }
+  #publications .exp-entry img.logo-img { width: 64px !important; height: 64px !important; }
+}
+
+/* Menu links land just below the fixed navbar instead of hiding the heading under it */
+#about, #education, #publications, #projects, #misc { scroll-margin-top: 84px; }
+
+/* =========================================================
+   Style layer: ornaments, depth and motion (on top of Julia's theme)
+   ========================================================= */
+
+/* Section headings: accent bar + small diamond ornament on the rule */
+.custom_projects h2, .misc h2, .news h2 { position: relative; }
+.custom_projects h2::after, .misc h2::after, .news h2::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; width: 56px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 35%, transparent));
+}
+.custom_projects h2::before, .misc h2::before, .news h2::before {
+  content: ""; position: absolute; left: 62px; bottom: -4px; width: 7px; height: 7px; transform: rotate(45deg);
+  background: var(--accent); opacity: .55; border-radius: 1px;
+}
+
+/* Name heading: underline ornament */
+#about .about-heading { position: relative; }
+#about .about-heading::after {
+  content: ""; position: absolute; left: 0; bottom: -1px; width: 120px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+/* Profile photo: soft depth */
+#about .profile figure { box-shadow: 0 14px 34px -14px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.08) !important; transition: transform .35s ease, box-shadow .35s ease; }
+#about .profile figure:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -16px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.1) !important; }
+
+/* Profile icons: lift on hover */
+#about .contact-icons a { transition: transform .2s ease; }
+#about .contact-icons a:hover { transform: translateY(-2px) scale(1.06); }
+
+/* Navbar: active section + elegant underline on hover */
+#navbar .nav-link { position: relative; }
+#navbar .nav-link::after {
+  content: ""; position: absolute; left: .5rem; right: .5rem; bottom: .25rem; height: 2px; border-radius: 2px;
+  background: var(--accent); transform: scaleX(0); transform-origin: center; transition: transform .25s ease;
+}
+#navbar .nav-link:hover::after, #navbar .nav-link.active::after { transform: scaleX(1); }
+#navbar .nav-link.active { color: var(--accent) !important; font-weight: 700; }
+#navbar { backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px); }
+
+/* News: date chips */
+.news .table .news-date { color: var(--accent) !important; font-weight: 700; }
+.news .table tr { transition: background-color .2s ease; }
+.news .table tr:hover { background: var(--wash); }
+
+/* Publications: card feel on hover, rounded thumbnails with depth */
+#pub-list > table { border-radius: 14px !important; transition: background-color .25s ease, box-shadow .25s ease; }
+#pub-list > table:hover { background: color-mix(in srgb, var(--bg) 88%, var(--accent)); box-shadow: 0 10px 26px -18px rgba(0,0,0,.45); }
+#pub-list > table td:first-child { padding-left: 8px; }
+#pub-list img { border-radius: 10px !important; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45) !important; background: #fff; transition: transform .3s ease; }
+#pub-list > table:hover img { transform: scale(1.03); }
+
+/* Experience / education logos */
+#education img, #publications .exp-entry img.logo-img { box-shadow: 0 6px 16px -8px rgba(0,0,0,.45); transition: transform .25s ease; }
+#education .education-entry:hover img, #publications .exp-entry:hover img.logo-img { transform: translateY(-2px); }
+
+/* Project / interest tiles */
+#projects .visual-tile__media, #misc .visual-tile__media { border-radius: 14px !important; box-shadow: 0 12px 28px -14px rgba(0,0,0,.5); transition: transform .3s ease, box-shadow .3s ease; }
+#projects .visual-tile__media img, #misc .visual-tile__media img { border-radius: 14px !important; }
+#projects .project-tile:hover .visual-tile__media, #misc .visual-tile:hover .visual-tile__media { transform: translateY(-4px); box-shadow: 0 18px 34px -16px rgba(0,0,0,.55); }
+
+/* Footer: soft glass band */
+footer.fixed-bottom { border-top: 1px solid var(--accent-soft); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: color-mix(in srgb, var(--bg) 88%, transparent) !important; }
+
+/* Clear text on every screen */
+body { font-size: 18px; }
+@media (max-width: 575.98px) { html { font-size: 17px; } }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+
+/* Gentle reveal on scroll (only when JS adds .reveal-ready) */
+html.reveal-ready .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+html.reveal-ready .reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready .reveal { opacity: 1 !important; transform: none !important; }
+  #about .profile figure, #pub-list img, #projects .visual-tile__media, #misc .visual-tile__media, #navbar .nav-link::after { transition: none !important; }
+}
+
+/* News: show every item without an inner scroll (scrolls only if the list grows long) */
+.news .news-scrollable { max-height: 18rem !important; }
+
+/* Live arrows: the experience arrow flies left → right like an arrow, the scroll arrows nudge their way */
+.arrow-live { position: relative; display: inline-flex; align-items: center; width: 2.6em; height: 1em; margin: 0 .25em; vertical-align: -0.12em; overflow: hidden; color: var(--accent); }
+.arrow-live__shaft { position: absolute; left: 0; right: .55em; top: 50%; height: 2px; margin-top: -1px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent)); transform-origin: left center; animation: arrow-shaft 1.6s ease-in-out infinite; }
+.arrow-live i { position: absolute; right: 0; font-size: .8em; animation: arrow-fly 1.6s ease-in-out infinite; }
+@keyframes arrow-fly { 0% { transform: translateX(-1.9em); opacity: 0; } 25% { opacity: 1; } 75% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(.6em); opacity: 0; } }
+@keyframes arrow-shaft { 0% { transform: scaleX(0); opacity: 0; } 25% { opacity: 1; } 75% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+
+#to-top i { animation: nudge-up 1.6s ease-in-out infinite; }
+#to-bottom i { animation: nudge-down 1.6s ease-in-out infinite; }
+.scroll-btn:hover i { animation-duration: .8s; }
+@keyframes nudge-up { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-4px); } }
+@keyframes nudge-down { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-live__shaft, .arrow-live i, #to-top i, #to-bottom i { animation: none !important; }
+  .arrow-live__shaft { transform: scaleX(1); opacity: 1; }
+  .arrow-live i { transform: none; opacity: 1; }
+}
+
+/* Education logos: shown whole on a white tile (like TCS) */
+#education img.logo-img { object-fit: contain !important; background: #fff; padding: 5px; box-sizing: border-box; border-radius: 8px !important; }
+
+/* Live heading arrows: the accent bar (shaft) and diamond (head) fly left → right along the rule, again and again */
+.custom_projects h2::after, .misc h2::after, .news h2::after { animation: rule-shaft 3.6s cubic-bezier(.45,.05,.35,1) infinite; }
+.custom_projects h2::before, .misc h2::before, .news h2::before { animation: rule-head 3.6s cubic-bezier(.45,.05,.35,1) infinite; opacity: .9; }
+#about .about-heading::after { animation: rule-shaft-name 4.2s cubic-bezier(.45,.05,.35,1) infinite; }
+@keyframes rule-shaft {
+  0%   { left: 0; opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: calc(100% - 66px); opacity: 0; }
+}
+@keyframes rule-head {
+  0%   { left: 62px; opacity: 0; }
+  10%  { opacity: .9; }
+  85%  { opacity: .9; }
+  100% { left: calc(100% - 4px); opacity: 0; }
+}
+@keyframes rule-shaft-name {
+  0%   { left: 0; opacity: 0; }
+  10%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { left: calc(100% - 120px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .custom_projects h2::after, .misc h2::after, .news h2::after,
+  .custom_projects h2::before, .misc h2::before, .news h2::before,
+  #about .about-heading::after { animation: none !important; }
+}
+
+/* Publication status: exactly two colours — Accepted (green) and Under review (amber) */
+.pub-status { display: inline-flex; align-items: center; gap: .35em; margin-top: .45rem; padding: .18em .7em; border-radius: 999px;
+  font-size: .74rem; font-weight: 700; letter-spacing: .02em; line-height: 1.5; border: 1px solid transparent; white-space: nowrap; }
+.pub-status i { font-size: .95em; }
+.pub-status.is-accepted { color: #17663f; background: #e3f4ea; border-color: #b9e2c9; }
+.pub-status.is-review   { color: #8a4b00; background: #fff1d9; border-color: #f4d39a; }
+html[data-theme="dark"] .pub-status.is-accepted { color: #9fe0bb; background: rgba(46,160,100,.16); border-color: rgba(120,210,160,.35); }
+html[data-theme="dark"] .pub-status.is-review   { color: #f6c978; background: rgba(230,150,40,.15); border-color: rgba(240,190,110,.35); }
+#pub-list > table.pub-row > tbody > tr > td:first-child { position: relative; }
+#pub-list > table.pub-row > tbody > tr > td:first-child::before { content: ""; position: absolute; left: 0; top: 14%; bottom: 14%; width: 3px; border-radius: 3px; }
+#pub-list > table.pub-accepted > tbody > tr > td:first-child::before { background: #2ea064; }
+#pub-list > table.pub-review > tbody > tr > td:first-child::before { background: #e3a13b; }
+#pub-list > table.pub-row > tbody > tr > td:first-child { padding-left: 12px !important; }
+
+/* Projects: the short description is always visible (no empty gap under the tile) */
+#projects .project-caption { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+#projects .project-card { background: transparent !important; }
+
+/* Touch screens: bigger tap targets for the profile icons */
+@media (hover: none) and (pointer: coarse) {
+  #about .about-heading .contact-icons { gap: .35rem; }
+  #about .about-heading .contact-icons a { min-width: 44px; min-height: 44px; }
+}
