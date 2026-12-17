@@ -64,20 +64,24 @@
     },
     {
       "id": "rait2027",
-      "title": "To be updated",
+      "title": "RowRAG: A Row Chunking Approach for Efficient Retrieval-Augmented Generation",
       "authors": [
         {
           "name": "Subrata Pramanik",
           "url": ""
         },
         {
-          "name": "et al.",
-          "url": ""
+          "name": "Mohammed Javed",
+          "url": "https://sites.google.com/site/mohammedjaved2016"
+        },
+        {
+          "name": "David Doermann",
+          "url": "https://cse.buffalo.edu/~doermann/"
         }
       ],
       "venue": "International Conference on Recent Advances in Information Technology (RAIT)",
       "year": "2027",
-      "status": "Under review",
+      "status": "Accepted",
       "presented": false,
       "tags": [],
       "award": "",
