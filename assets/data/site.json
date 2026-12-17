@@ -27,14 +27,14 @@
       ],
       "venue": "International Conference on Computer Vision and Image Processing (CVIP)",
       "year": "2026",
-      "type": "conference",
-      "location": "NIT Calicut, India",
       "status": "Accepted",
       "presented": true,
       "tags": [
         "best-paper"
       ],
       "award": "",
+      "location": "NIT Calicut, India",
+      "type": "conference",
       "image": "assets/img/pub_cvip.jpg",
       "project": "to be added",
       "paper": "to be added",
@@ -52,18 +52,22 @@
           "url": ""
         },
         {
-          "name": "et al.",
-          "url": ""
+          "name": "Mohammed Javed",
+          "url": "https://sites.google.com/site/mohammedjaved2016"
+        },
+        {
+          "name": "David Doermann",
+          "url": "https://cse.buffalo.edu/~doermann/"
         }
       ],
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
       "year": "2027",
-      "type": "conference",
-      "location": "",
       "status": "Under review",
       "presented": false,
       "tags": [],
       "award": "",
+      "location": "Seattle,Wa , USA",
+      "type": "conference",
       "image": "assets/img/pub_cvpr.jpg",
       "project": "to be added",
       "paper": "to be added",
@@ -91,12 +95,12 @@
       ],
       "venue": "International Conference on Recent Advances in Information Technology (RAIT)",
       "year": "2027",
-      "type": "conference",
-      "location": "",
       "status": "Accepted",
       "presented": false,
       "tags": [],
       "award": "",
+      "location": "IIT Dhanbad, Jharkhand ,India",
+      "type": "conference",
       "image": "assets/img/pub_rait.jpg",
       "project": "to be added",
       "paper": "to be added",
@@ -114,18 +118,22 @@
           "url": ""
         },
         {
-          "name": "et al.",
-          "url": ""
+          "name": "Mohammed Javed",
+          "url": "https://sites.google.com/site/mohammedjaved2016"
+        },
+        {
+          "name": "David Doermann",
+          "url": "https://cse.buffalo.edu/~doermann/"
         }
       ],
       "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
       "year": "",
-      "type": "journal",
-      "location": "",
       "status": "Under review",
       "presented": false,
       "tags": [],
       "award": "",
+      "location": "USA, ieee Computer society",
+      "type": "journal",
       "image": "assets/img/pub_tpami.jpg",
       "project": "to be added",
       "paper": "to be added",
@@ -149,12 +157,12 @@
       ],
       "venue": "IEEE Transactions on Visualization and Computer Graphics (TVCG)",
       "year": "",
-      "type": "journal",
-      "location": "",
       "status": "Under review",
       "presented": false,
       "tags": [],
       "award": "",
+      "location": "",
+      "type": "journal",
       "image": "assets/img/pub_tvcg.jpg",
       "project": "to be added",
       "paper": "to be added",
