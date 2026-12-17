@@ -11,67 +11,128 @@
     {
       "id": "cvip2026",
       "title": "MVDocR: Multi-Hop Visual Document Retrieval via Hypothetical Expansion",
-      "authors": "Subrata Pramanik, et al.",
+      "authors": [
+        {
+          "name": "Subrata Pramanik",
+          "url": ""
+        },
+        {
+          "name": "Mohammed Javed",
+          "url": "https://sites.google.com/site/mohammedjaved2016"
+        },
+        {
+          "name": "David Doermann",
+          "url": "https://cse.buffalo.edu/~doermann/"
+        }
+      ],
       "venue": "International Conference on Computer Vision and Image Processing (CVIP)",
       "year": "2026",
       "status": "Accepted",
+      "presented": true,
+      "tags": [
+        "best-paper"
+      ],
+      "award": "",
       "image": "assets/img/pub_cvip.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added",
-      "presented": true
+      "code": "to be added"
     },
     {
       "id": "cvpr2027",
       "title": "To be updated",
-      "authors": "Subrata Pramanik, et al.",
+      "authors": [
+        {
+          "name": "Subrata Pramanik",
+          "url": ""
+        },
+        {
+          "name": "et al.",
+          "url": ""
+        }
+      ],
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
       "year": "2027",
       "status": "Under review",
+      "presented": false,
+      "tags": [],
+      "award": "",
       "image": "assets/img/pub_cvpr.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added",
-      "presented": false
+      "code": "to be added"
     },
     {
       "id": "rait2027",
       "title": "To be updated",
-      "authors": "Subrata Pramanik, et al.",
+      "authors": [
+        {
+          "name": "Subrata Pramanik",
+          "url": ""
+        },
+        {
+          "name": "et al.",
+          "url": ""
+        }
+      ],
       "venue": "International Conference on Recent Advances in Information Technology (RAIT)",
       "year": "2027",
       "status": "Under review",
+      "presented": false,
+      "tags": [],
+      "award": "",
       "image": "assets/img/pub_rait.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added",
-      "presented": false
+      "code": "to be added"
     },
     {
       "id": "tpami",
       "title": "To be updated",
-      "authors": "Subrata Pramanik, et al.",
+      "authors": [
+        {
+          "name": "Subrata Pramanik",
+          "url": ""
+        },
+        {
+          "name": "et al.",
+          "url": ""
+        }
+      ],
       "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
       "year": "",
       "status": "Under review",
+      "presented": false,
+      "tags": [],
+      "award": "",
       "image": "assets/img/pub_tpami.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added",
-      "presented": false
+      "code": "to be added"
     },
     {
       "id": "tvcg",
       "title": "To be updated",
-      "authors": "Subrata Pramanik, et al.",
+      "authors": [
+        {
+          "name": "Subrata Pramanik",
+          "url": ""
+        },
+        {
+          "name": "et al.",
+          "url": ""
+        }
+      ],
       "venue": "IEEE Transactions on Visualization and Computer Graphics (TVCG)",
       "year": "",
       "status": "Under review",
+      "presented": false,
+      "tags": [],
+      "award": "",
       "image": "assets/img/pub_tvcg.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added",
-      "presented": false
+      "code": "to be added"
     }
   ]
 }

@@ -78,6 +78,12 @@
     var exit = btn('ed-btn', 'Exit', exitAdmin); exit.disabled = busy;
     r2.appendChild(save); r2.appendChild(discard); r2.appendChild(exit); panel.appendChild(r2);
     if (token) panel.appendChild(btn('ed-link', 'Disconnect token', function () { token = null; branch = null; ls(TOKEN_KEY, null); renderPanel(); }));
+    var lock = btn('ed-link ed-lock', 'Lock this device (hide the editor here)', function () {
+      if (changeCount()) { setStatus('You have unsaved changes. Save or Discard first.'); return; }
+      if (SP.lockDevice) SP.lockDevice();
+      token = null; branch = null; exitAdmin();
+    });
+    lock.disabled = busy; panel.appendChild(lock);
     if (statusMsg) { var st = el('p', 'ed-status', statusMsg); st.id = 'ed-status'; st.setAttribute('role', 'status'); panel.appendChild(st); }
   }
   function setStatus(m) { statusMsg = m; renderPanel(); }
@@ -91,7 +97,6 @@
     ss('sp_admin', null); ss('sp_admin_min', null);
     document.documentElement.classList.remove('ed-admin');
     panel.remove(); bars.forEach(function (b) { b.el.remove(); }); closeSheet();
-    if (location.hash === '#admin') history.replaceState(null, '', location.pathname);
   }
 
   // ---------------- GitHub ----------------
@@ -336,6 +341,63 @@
   function linkVal(v) { return (v === TBA) ? '' : v; }
   function linkSet(obj, key) { return function (v) { v = v.trim(); obj[key] = v ? v : TBA; }; }
 
+  // ----- Authors: one box per author, + Add author, reorder, remove -----
+  function authorsEditor(p) {
+    if (!Array.isArray(p.authors)) p.authors = SP.normAuthors(p.authors);
+    var box = el('div', 'ed-field ed-authors');
+    box.appendChild(el('span', 'ed-label', 'Authors (in order)'));
+    p.authors.forEach(function (a, k) {
+      var row = el('div', 'ed-author');
+      var n = el('input', 'ed-input'); n.type = 'text'; n.value = a.name; n.placeholder = 'Full name'; n.disabled = busy;
+      n.setAttribute('aria-label', 'Author ' + (k + 1) + ' name');
+      n.oninput = function () { a.name = n.value; changed(); };
+      var u = el('input', 'ed-input'); u.type = 'url'; u.value = a.url || ''; u.placeholder = 'Homepage link (optional)'; u.disabled = busy;
+      u.setAttribute('aria-label', 'Author ' + (k + 1) + ' homepage');
+      u.oninput = function () { a.url = u.value.trim(); changed(); };
+      var up = btn('ed-icon', '↑', function () { p.authors.splice(k - 1, 0, p.authors.splice(k, 1)[0]); changed(); renderSheet(); });
+      up.disabled = busy || k === 0; up.setAttribute('aria-label', 'Move author up');
+      var dn = btn('ed-icon', '↓', function () { p.authors.splice(k + 1, 0, p.authors.splice(k, 1)[0]); changed(); renderSheet(); });
+      dn.disabled = busy || k === p.authors.length - 1; dn.setAttribute('aria-label', 'Move author down');
+      var rm = btn('ed-icon ed-icon-danger', '✕', function () { p.authors.splice(k, 1); changed(); renderSheet(); });
+      rm.disabled = busy; rm.setAttribute('aria-label', 'Remove author');
+      row.appendChild(n); row.appendChild(u); row.appendChild(up); row.appendChild(dn); row.appendChild(rm);
+      box.appendChild(row);
+    });
+    var add = btn('ed-btn', '+ Add author', function () {
+      p.authors.push({ name: '', url: '' }); changed(); renderSheet();
+      var rows = sheet.querySelectorAll('.ed-card[data-id="' + p.id + '"] .ed-author input[type=text]');
+      if (rows.length) rows[rows.length - 1].focus();
+    });
+    add.disabled = busy;
+    box.appendChild(add);
+    box.appendChild(el('span', 'ed-hint', '"' + C.me + '" is shown in bold automatically. Write "et al." as a name to shorten the list.'));
+    return box;
+  }
+
+  // ----- Highlights: coloured badges you switch on/off -----
+  function tagsEditor(p) {
+    if (!Array.isArray(p.tags)) p.tags = [];
+    var box = el('div', 'ed-field');
+    box.appendChild(el('span', 'ed-label', 'Highlights (click to turn on/off)'));
+    var wrap = el('div', 'ed-tags');
+    SP.TAGS.forEach(function (t) {
+      var on = p.tags.indexOf(t.key) >= 0;
+      var b = el('button', 'ed-tag-toggle pub-tag tag-' + t.key + (on ? ' is-on' : ''));
+      b.type = 'button'; b.disabled = busy; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.innerHTML = '<i class="fas ' + t.icon + '" aria-hidden="true"></i> ';
+      b.appendChild(document.createTextNode(t.label + (on ? ' ✓' : '')));
+      b.onclick = function () {
+        var i = p.tags.indexOf(t.key);
+        if (i >= 0) p.tags.splice(i, 1); else p.tags.push(t.key);
+        p.tags = SP.TAGS.map(function (x) { return x.key; }).filter(function (k) { return p.tags.indexOf(k) >= 0; });
+        changed(); renderSheet();
+      };
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    return box;
+  }
+
   function renderSheet() {
     if (!sheet || !sheet.classList.contains('ed-open')) return;
     var y = sheet.querySelector('.ed-sheet-body') ? sheet.querySelector('.ed-sheet-body').scrollTop : 0;
@@ -361,7 +423,7 @@
     var head = el('div', 'ed-pub-head');
     head.appendChild(el('h4', 'ed-card-title', 'Publications (' + draft.publications.length + ')'));
     var add = btn('ed-btn ed-primary', '+ Add publication', function () {
-      draft.publications.unshift({ id: 'pub' + Date.now(), title: '', authors: C.me + ', et al.', venue: '', year: String(new Date().getFullYear()), status: 'Under review', presented: false, image: '', project: TBA, paper: TBA, code: TBA });
+      draft.publications.unshift({ id: 'pub' + Date.now(), title: '', authors: [{ name: C.me, url: '' }], venue: '', year: String(new Date().getFullYear()), status: 'Under review', presented: false, tags: [], award: '', image: '', project: TBA, paper: TBA, code: TBA });
       changed(); renderSheet();
       var t = sheet.querySelector('.ed-card[data-id] input'); if (t) t.focus();
     });
@@ -388,7 +450,7 @@
 
       var f = el('div', 'ed-fields');
       f.appendChild(field('Paper title', p.title, function (v) { p.title = v; }, { placeholder: 'To be updated' }));
-      f.appendChild(field('Authors', p.authors, function (v) { p.authors = v; }, { hint: '"' + C.me + '" is shown in bold automatically.' }));
+      f.appendChild(authorsEditor(p));
       f.appendChild(field('Venue / journal', p.venue, function (v) { p.venue = v; }, { placeholder: 'e.g. IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)' }));
       var two = el('div', 'ed-two');
       two.appendChild(field('Year', p.year, function (v) { p.year = v.trim(); }, { inputmode: 'numeric', placeholder: '2027' }));
@@ -399,6 +461,8 @@
       cb.onchange = function () { p.presented = cb.checked; changed(); };
       pr.appendChild(cb); pr.appendChild(el('span', null, ' Presented at the venue (shows "Accepted · Presented")'));
       f.appendChild(pr);
+      f.appendChild(tagsEditor(p));
+      f.appendChild(field('Other award (optional)', p.award, function (v) { p.award = v; }, { placeholder: 'e.g. Outstanding Paper Honorable Mention', hint: 'Any other award name; it shows as a gold badge. Leave empty if none.' }));
       f.appendChild(field('Project page link', linkVal(p.project), linkSet(p, 'project'), { type: 'url', placeholder: TBA }));
       f.appendChild(field('Paper link', linkVal(p.paper), linkSet(p, 'paper'), { type: 'url', placeholder: TBA }));
       f.appendChild(field('Code link', linkVal(p.code), linkSet(p, 'code'), { type: 'url', placeholder: TBA }));

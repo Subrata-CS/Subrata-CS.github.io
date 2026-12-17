@@ -44,3 +44,16 @@ html[data-theme="dark"] .ed-input,html[data-theme="dark"] .ed-btn,html[data-them
 html[data-theme="dark"] .ed-btn.ed-danger-btn{border-color:#f2b8b5;color:#f2b8b5}
 .ed-check{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;cursor:pointer}
 .ed-check input{width:20px;height:20px}
+.ed-authors .ed-author{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 36px 36px 36px;gap:6px;margin-bottom:6px;align-items:center}
+.ed-icon{width:36px;height:40px;border-radius:8px;border:1px solid rgba(0,0,0,.2);background:transparent;color:inherit;font-size:15px;cursor:pointer}
+.ed-icon:disabled{opacity:.35;cursor:not-allowed}
+.ed-icon-danger{color:#b3261e;border-color:#e3a19c}
+.ed-authors .ed-btn{margin-top:2px}
+.ed-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.ed-tag-toggle{cursor:pointer;margin:0!important;min-height:36px;font-family:inherit;opacity:.42;filter:grayscale(.65);transition:opacity .15s,filter .15s,transform .15s}
+.ed-tag-toggle:hover{opacity:.75}
+.ed-tag-toggle.is-on{opacity:1;filter:none;transform:translateY(-1px)}
+.ed-tag-toggle:focus-visible{outline:2px solid #4285F4;outline-offset:2px}
+html[data-theme="dark"] .ed-icon{border-color:rgba(255,255,255,.3)}
+@media(max-width:600px){.ed-authors .ed-author{grid-template-columns:minmax(0,1fr) 36px 36px 36px}.ed-authors .ed-author input[type=url]{grid-column:1/-1;grid-row:2}}
+.ed-lock{display:block;margin-top:6px}
