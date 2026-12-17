@@ -27,6 +27,8 @@
       ],
       "venue": "International Conference on Computer Vision and Image Processing (CVIP)",
       "year": "2026",
+      "type": "conference",
+      "location": "NIT Calicut, India",
       "status": "Accepted",
       "presented": true,
       "tags": [
@@ -36,7 +38,10 @@
       "image": "assets/img/pub_cvip.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added"
+      "code": "to be added",
+      "showProject": false,
+      "showPaper": false,
+      "showCode": false
     },
     {
       "id": "cvpr2027",
@@ -53,6 +58,8 @@
       ],
       "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
       "year": "2027",
+      "type": "conference",
+      "location": "",
       "status": "Under review",
       "presented": false,
       "tags": [],
@@ -60,7 +67,10 @@
       "image": "assets/img/pub_cvpr.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added"
+      "code": "to be added",
+      "showProject": false,
+      "showPaper": false,
+      "showCode": false
     },
     {
       "id": "rait2027",
@@ -81,6 +91,8 @@
       ],
       "venue": "International Conference on Recent Advances in Information Technology (RAIT)",
       "year": "2027",
+      "type": "conference",
+      "location": "",
       "status": "Accepted",
       "presented": false,
       "tags": [],
@@ -88,7 +100,10 @@
       "image": "assets/img/pub_rait.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added"
+      "code": "to be added",
+      "showProject": false,
+      "showPaper": false,
+      "showCode": false
     },
     {
       "id": "tpami",
@@ -105,6 +120,8 @@
       ],
       "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
       "year": "",
+      "type": "journal",
+      "location": "",
       "status": "Under review",
       "presented": false,
       "tags": [],
@@ -112,7 +129,10 @@
       "image": "assets/img/pub_tpami.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added"
+      "code": "to be added",
+      "showProject": false,
+      "showPaper": false,
+      "showCode": false
     },
     {
       "id": "tvcg",
@@ -129,6 +149,8 @@
       ],
       "venue": "IEEE Transactions on Visualization and Computer Graphics (TVCG)",
       "year": "",
+      "type": "journal",
+      "location": "",
       "status": "Under review",
       "presented": false,
       "tags": [],
@@ -136,7 +158,10 @@
       "image": "assets/img/pub_tvcg.jpg",
       "project": "to be added",
       "paper": "to be added",
-      "code": "to be added"
+      "code": "to be added",
+      "showProject": false,
+      "showPaper": false,
+      "showCode": false
     }
   ]
 }

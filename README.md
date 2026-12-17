@@ -1,4 +1,1 @@
-# subrata-cs.github.io
-
-
-
+https://subrata-cs.github.io/

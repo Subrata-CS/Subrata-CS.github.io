@@ -2,9 +2,9 @@
  * site.js – fills the page from two small data files:
  *   assets/data/site.json    links (Scholar, CV, ORCID, ...) and the publication list
  *   assets/data/images.json  pictures uploaded for the image slots (<img data-slot="...">)
- * Edit them without code: open https://subrata-cs.github.io/#admin  (see README.md)
+ * The owner edits them (and all page text) without code in the owner-only editor (assets/js/editor.js).
  *
- * A link whose value is "to be added" (or empty) is not shown as a link.
+ * A link whose value is "to be added" (or empty) is not shown as a link; visitors see "to be updated".
  */
 (function () {
   'use strict';
@@ -19,6 +19,14 @@
     defaultPubImage: 'assets/img/pub_placeholder.png'
   };
   var TBA = 'to be added';
+  var TBU = 'to be updated';           // what visitors see for a link that is not added yet
+  // Kind of publication. Shown on the website only when one is ticked in the editor.
+  var TYPES = [
+    { key: 'conference', label: 'Conference', icon: 'fa-users' },
+    { key: 'journal', label: 'Journal', icon: 'fa-book-open' },
+    { key: 'book-chapter', label: 'Book Chapter', icon: 'fa-book' }
+  ];
+  function normType(t) { t = String(t || '').toLowerCase().replace(/[\s_]+/g, '-'); return TYPES.some(function (x) { return x.key === t; }) ? t : ''; }
 
   // Used until site.json loads (and if it cannot load). Keep in step with site.json.
   var DEFAULT = {
@@ -31,11 +39,11 @@
       linkedin: 'https://www.linkedin.com/in/subrata-cs'
     },
     publications: [
-      { id: 'cvip2026', title: 'MVDocR: Multi-Hop Visual Document Retrieval via Hypothetical Expansion', authors: [{ name: 'Subrata Pramanik', url: '' }, { name: 'Mohammed Javed', url: 'https://sites.google.com/site/mohammedjaved2016' }, { name: 'David Doermann', url: 'https://cse.buffalo.edu/~doermann/' }], venue: 'International Conference on Computer Vision and Image Processing (CVIP)', year: '2026', status: 'Accepted', presented: true, tags: ['best-paper'], award: '', image: 'assets/img/pub_cvip.jpg', project: TBA, paper: TBA, code: TBA },
-      { id: 'cvpr2027', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)', year: '2027', status: 'Under review', image: 'assets/img/pub_cvpr.jpg', project: TBA, paper: TBA, code: TBA },
-      { id: 'rait2027', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'International Conference on Recent Advances in Information Technology (RAIT)', year: '2027', status: 'Under review', image: 'assets/img/pub_rait.jpg', project: TBA, paper: TBA, code: TBA },
-      { id: 'tpami', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)', year: '', status: 'Under review', image: 'assets/img/pub_tpami.jpg', project: TBA, paper: TBA, code: TBA },
-      { id: 'tvcg', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'IEEE Transactions on Visualization and Computer Graphics (TVCG)', year: '', status: 'Under review', image: 'assets/img/pub_tvcg.jpg', project: TBA, paper: TBA, code: TBA }
+      { id: 'cvip2026', type: 'conference', title: 'MVDocR: Multi-Hop Visual Document Retrieval via Hypothetical Expansion', authors: [{ name: 'Subrata Pramanik', url: '' }, { name: 'Mohammed Javed', url: 'https://sites.google.com/site/mohammedjaved2016' }, { name: 'David Doermann', url: 'https://cse.buffalo.edu/~doermann/' }], venue: 'International Conference on Computer Vision and Image Processing (CVIP)', year: '2026', location: 'NIT Calicut, India', status: 'Accepted', presented: true, tags: ['best-paper'], award: '', image: 'assets/img/pub_cvip.jpg', project: TBA, paper: TBA, code: TBA },
+      { id: 'cvpr2027', type: 'conference', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)', year: '2027', status: 'Under review', image: 'assets/img/pub_cvpr.jpg', project: TBA, paper: TBA, code: TBA },
+      { id: 'rait2027', type: 'conference', title: 'RowRAG: A Row Chunking Approach for Efficient Retrieval-Augmented Generation', authors: [{ name: 'Subrata Pramanik', url: '' }, { name: 'Mohammed Javed', url: 'https://sites.google.com/site/mohammedjaved2016' }, { name: 'David Doermann', url: 'https://cse.buffalo.edu/~doermann/' }], venue: 'International Conference on Recent Advances in Information Technology (RAIT)', year: '2027', status: 'Accepted', image: 'assets/img/pub_rait.jpg', project: TBA, paper: TBA, code: TBA },
+      { id: 'tpami', type: 'journal', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)', year: '', status: 'Under review', image: 'assets/img/pub_tpami.jpg', project: TBA, paper: TBA, code: TBA },
+      { id: 'tvcg', type: 'journal', title: 'To be updated', authors: 'Subrata Pramanik, et al.', venue: 'IEEE Transactions on Visualization and Computer Graphics (TVCG)', year: '', status: 'Under review', image: 'assets/img/pub_tvcg.jpg', project: TBA, paper: TBA, code: TBA }
     ]
   };
 
@@ -59,7 +67,7 @@
   var STATUS = { ACC: 'Accepted', REV: 'Under review' };
   function normStatus(v) { return /accept|appear|publish|present/i.test(String(v || '')) ? STATUS.ACC : STATUS.REV; }
 
-  // Highlights: each one is a coloured badge. Turn them on/off in the editor (/#admin).
+  // Highlights: each one is a coloured badge. Turn them on/off in the owner editor.
   var TAGS = [
     { key: 'best-paper',  label: 'Best Paper Award',  icon: 'fa-trophy' },
     { key: 'best-poster', label: 'Best Poster Award', icon: 'fa-medal' },
@@ -107,7 +115,10 @@
       return {
         id: String(p.id || ('pub' + i)), title: String(p.title || ''), authors: normAuthors(p.authors),
         venue: String(p.venue || ''), year: String(p.year == null ? '' : p.year), status: normStatus(p.status), presented: p.presented === true || p.presented === 'true', tags: normTags(p.tags, p.award), award: leftoverAward(p.award),
-        image: String(p.image || ''), project: String(p.project || TBA), paper: String(p.paper || TBA), code: String(p.code || TBA)
+        location: String(p.location || ''), type: normType(p.type),
+        image: String(p.image || ''), project: String(p.project || TBA), paper: String(p.paper || TBA), code: String(p.code || TBA),
+        // a link is shown only when it is filled in AND its "show" box is ticked in the editor
+        showProject: p.showProject === true, showPaper: p.showPaper === true, showCode: p.showCode === true
       };
     });
     return out;
@@ -123,20 +134,23 @@
   }
   function pubHTML(p, previewSrc) {
     var img = previewSrc || safeUrl(p.image) || CONFIG.defaultPubImage;
-    var links = [['Project Page', p.project], ['Paper', p.paper], ['Code', p.code]]
-      .filter(function (l) { return safeUrl(l[1]); })
-      .map(function (l) { return '<a href="' + esc(safeUrl(l[1])) + '" rel="external nofollow noopener" target="_blank">' + l[0] + '</a>'; })
-      .join(' / ');
+    var links = [['Project Page', p.project, p.showProject, 'fa-globe'], ['Paper', p.paper, p.showPaper, 'fa-file-alt'], ['Code', p.code, p.showCode, 'fa-code']]
+      .filter(function (l) { return l[2] === true && safeUrl(l[1]); })
+      .map(function (l) { return '<a class="pub-link" href="' + esc(safeUrl(l[1])) + '" rel="external nofollow noopener" target="_blank"><i class="fas ' + l[3] + '" aria-hidden="true"></i> ' + l[0] + '</a>'; })
+      .join(' ');
     var venue = p.venue ? '<em>' + esc(p.venue) + '</em>' : '';
     if (p.year) venue += (venue ? ', ' : '') + esc(p.year);
+    if (p.location) venue += (venue ? '<br>' : '') + '<span class="pub-loc"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> ' + esc(p.location) + '</span>';
     var acc = normStatus(p.status) === STATUS.ACC;
     var tags = normTags(p.tags, p.award), award = leftoverAward(p.award);
+    var ty = TYPES.filter(function (t) { return t.key === normType(p.type); })[0];
+    var typeBadge = ty ? '<span class="pub-type type-' + ty.key + '"><i class="fas ' + ty.icon + '" aria-hidden="true"></i> ' + ty.label + '</span> ' : '';
     var tagBadges = TAGS.filter(function (t) { return tags.indexOf(t.key) >= 0; }).map(function (t) {
       return '<span class="pub-tag tag-' + t.key + '"><i class="fas ' + t.icon + '" aria-hidden="true"></i> ' + t.label + '</span> ';
     }).join('');
     var awardBadge = award ? '<span class="pub-tag tag-best-paper"><i class="fas fa-trophy" aria-hidden="true"></i> ' + esc(award) + '</span> ' : '';
     var awarded = !!award || tags.some(function (k) { return AWARD_TAGS.indexOf(k) >= 0; });
-    var badge = tagBadges + awardBadge + '<span class="pub-status ' + (acc ? 'is-accepted' : 'is-review') + '">' +
+    var badge = typeBadge + tagBadges + awardBadge + '<span class="pub-status ' + (acc ? 'is-accepted' : 'is-review') + '">' +
       '<i class="fas ' + (acc ? 'fa-check-circle' : 'fa-hourglass-half') + '" aria-hidden="true"></i> ' +
       (acc ? 'Accepted' : 'Under review') + (acc && p.presented ? ' · Presented' : '') + '</span>';
     var alt = (p.title && p.title !== 'To be updated') ? p.title : (p.venue || 'Publication');
@@ -151,7 +165,7 @@
       (normAuthors(p.authors).length ? '\n              <br> ' + authorsHTML(p.authors) : '') +
       (venue ? '\n              <br>' + venue : '') +
       '\n              <br>' + badge +
-      (links ? '\n              <br> ' + links : '') +
+      (links ? '\n              <br><span class="pub-links">' + links + '</span>' : '') +
       '\n              </p1>' +
       '\n            </td>' +
       '\n          </tr>' +
@@ -163,8 +177,9 @@
   }
 
   // ---------- links ----------
-  function applyLinks(links) {
-    [].slice.call(document.querySelectorAll('[data-link]')).forEach(function (a) {
+  function applyLinks(links, doc) {
+    doc = doc || document;
+    [].slice.call(doc.querySelectorAll('[data-link]')).forEach(function (a) {
       var key = a.getAttribute('data-link'), v = String(links[key] == null ? '' : links[key]).trim();
       var label = LINK_LABELS[key] || key;
       var href = key === 'email' ? (isEmail(v) ? 'mailto:' + v : '') : safeUrl(v);
@@ -172,6 +187,7 @@
         a.setAttribute('href', href);
         a.classList.remove('todo');
         a.removeAttribute('aria-disabled');
+        a.removeAttribute('data-tip');
         a.title = key === 'email' ? v : label;
         a.setAttribute('aria-label', a.title);
         if (key !== 'email') { a.target = '_blank'; a.rel = 'external nofollow noopener'; }
@@ -179,27 +195,41 @@
         a.setAttribute('href', '#');
         a.classList.add('todo');
         a.setAttribute('aria-disabled', 'true');
-        a.title = label + ' (' + TBA + ')';
+        a.title = label + ' (' + TBU + ')';
+        a.setAttribute('data-tip', label + ': ' + TBU);
         a.setAttribute('aria-label', a.title);
         a.removeAttribute('target');
       }
     });
-    var line = document.getElementById('scholar-line');
+    var line = doc.getElementById('scholar-line');
     if (line) {
       var s = safeUrl(links.scholar);
       line.innerHTML = s
         ? 'For the full list, please visit my <a href="' + esc(s) + '" rel="external nofollow noopener" target="_blank">Google Scholar</a>.'
-        : 'For the full list, please visit my Google Scholar.'; // link: "to be added" in site.json
+        : 'For the full list, please visit my Google Scholar.'; // no Scholar link yet
     }
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a.todo');
-    if (a) e.preventDefault();
+    if (a) {
+      e.preventDefault();
+      [].slice.call(document.querySelectorAll('a.tip-on')).forEach(function (x) { if (x !== a) x.classList.remove('tip-on'); });
+      a.classList.add('tip-on'); clearTimeout(a._tipT);
+      a._tipT = setTimeout(function () { a.classList.remove('tip-on'); }, 2200);
+    }
   });
 
   // ---------- image slots ----------
-  var imgs = [].slice.call(document.querySelectorAll('img[data-slot]'));
-  imgs.forEach(function (img) { img.dataset.def = img.getAttribute('src'); });
+  var imgs = [];
+  function refreshImgs() {
+    imgs.length = 0;
+    [].slice.call(document.querySelectorAll('img[data-slot]')).forEach(function (img) {
+      if (!img.dataset.def) img.dataset.def = img.getAttribute('src');
+      imgs.push(img);
+    });
+    return imgs;
+  }
+  refreshImgs();
   function showSlot(slot, src) {
     imgs.forEach(function (img) { if (img.dataset.slot === slot) { img.removeAttribute('srcset'); img.src = src; } });
   }
@@ -299,10 +329,10 @@
 
   // ---------- public API (used by editor.js) ----------
   var SP = window.SP = {
-    CONFIG: CONFIG, TBA: TBA, DEFAULT: DEFAULT, LINK_LABELS: LINK_LABELS, TAGS: TAGS, normAuthors: normAuthors,
+    CONFIG: CONFIG, TBA: TBA, TYPES: TYPES, DEFAULT: DEFAULT, LINK_LABELS: LINK_LABELS, TAGS: TAGS, normAuthors: normAuthors,
     data: normalize(DEFAULT), map: {},
     esc: esc, safeUrl: safeUrl, isEmail: isEmail, clone: clone, normalize: normalize,
-    imgs: imgs, showSlot: showSlot,
+    imgs: imgs, showSlot: showSlot, refreshImgs: refreshImgs, galleryReturn: galleryReturn,
     renderPubs: function (list, previews) {
       var box = document.getElementById('pub-list');
       if (box) box.innerHTML = pubsHTML(list || SP.data.publications, previews);
@@ -316,7 +346,7 @@
         img.src = safeUrl(map[s]) || img.dataset.def;
       });
     },
-    ready: null,
+    ready: null, loaded: { data: false, map: false },
     pubsHTML: pubsHTML
   };
 
@@ -329,6 +359,7 @@
   SP.ready = Promise.all([getJSON(CONFIG.dataPath), getJSON(CONFIG.mapPath)]).then(function (res) {
     if (res[0]) { SP.data = normalize(res[0]); SP.renderPubs(); applyLinks(SP.data.links); }
     SP.map = (res[1] && typeof res[1] === 'object') ? res[1] : {};
+    SP.loaded = { data: !!res[0], map: !!(res[1] && typeof res[1] === 'object') };
     SP.applyMap(SP.map);
     galleryReturn();
   });
